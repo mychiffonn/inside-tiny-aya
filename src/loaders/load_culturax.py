@@ -16,12 +16,73 @@ LOW_RESOURCE_LANGUAGES: set[str] = {"jv", "yo"}
 MISSING_LANGUAGES: set[str] = {"ha", "ig", "sn", "wo", "xh", "zu"}
 
 TINY_AYA_LANGUAGES: list[str] = [
-    "en", "nl", "fr", "it", "pt", "ro", "es", "cs", "pl", "uk", "ru", "el",
-    "de", "da", "sv", "no", "ca", "gl", "cy", "ga", "eu", "hr", "lv", "lt",
-    "sk", "sl", "et", "fi", "hu", "sr", "bg", "ar", "fa", "ur", "tr", "mt",
-    "he", "hi", "mr", "bn", "gu", "pa", "ta", "te", "ne", "tl", "ms", "id",
-    "vi", "jv", "km", "th", "lo", "zh", "my", "ja", "ko", "am", "ha", "ig",
-    "mg", "sn", "sw", "wo", "xh", "yo", "zu",
+    "en",
+    "nl",
+    "fr",
+    "it",
+    "pt",
+    "ro",
+    "es",
+    "cs",
+    "pl",
+    "uk",
+    "ru",
+    "el",
+    "de",
+    "da",
+    "sv",
+    "no",
+    "ca",
+    "gl",
+    "cy",
+    "ga",
+    "eu",
+    "hr",
+    "lv",
+    "lt",
+    "sk",
+    "sl",
+    "et",
+    "fi",
+    "hu",
+    "sr",
+    "bg",
+    "ar",
+    "fa",
+    "ur",
+    "tr",
+    "mt",
+    "he",
+    "hi",
+    "mr",
+    "bn",
+    "gu",
+    "pa",
+    "ta",
+    "te",
+    "ne",
+    "tl",
+    "ms",
+    "id",
+    "vi",
+    "jv",
+    "km",
+    "th",
+    "lo",
+    "zh",
+    "my",
+    "ja",
+    "ko",
+    "am",
+    "ha",
+    "ig",
+    "mg",
+    "sn",
+    "sw",
+    "wo",
+    "xh",
+    "yo",
+    "zu",
 ]
 
 
@@ -59,7 +120,9 @@ def load_culturax() -> dict[str, pd.DataFrame]:
     if CULTURAX_ZIP.is_file():
         print(f"Loading from zip: {CULTURAX_ZIP}")
         return _load_parquets_from_zip(CULTURAX_ZIP)
-    raise FileNotFoundError(f"No CulturaX data found at {CULTURAX_DIR} or {CULTURAX_ZIP}")
+    raise FileNotFoundError(
+        f"No CulturaX data found at {CULTURAX_DIR} or {CULTURAX_ZIP}"
+    )
 
 
 if __name__ == "__main__":
@@ -89,7 +152,9 @@ if __name__ == "__main__":
         flag = ""
         if lang in LOW_RESOURCE_LANGUAGES:
             flag = "LOW"
-        print(f"{lang:<6} {size_by_lang[lang]:>7.2f}M {tokens_by_lang[lang]:>12,} {flag:>6}")
+        print(
+            f"{lang:<6} {size_by_lang[lang]:>7.2f}M {tokens_by_lang[lang]:>12,} {flag:>6}"
+        )
 
     below_target = [
         lang
@@ -100,7 +165,9 @@ if __name__ == "__main__":
     expected_langs = set(TINY_AYA_LANGUAGES) - MISSING_LANGUAGES
     missing_files = sorted(expected_langs - set(frames))
 
-    print(f"\nLow-resource languages (below target, expected): {sorted(LOW_RESOURCE_LANGUAGES)}")
+    print(
+        f"\nLow-resource languages (below target, expected): {sorted(LOW_RESOURCE_LANGUAGES)}"
+    )
     print(f"Languages below target (unexpected): {sorted(below_target) or 'none'}")
     print(f"Missing languages: {missing_files or 'none'}")
 

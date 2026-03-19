@@ -38,3 +38,36 @@ uv run src/processors/flores.py
 ### CulturaX subset for SAE training
 
 We need ~50-100M tokens balanced across languages for SAE training data, so sample roughly equal per language. Note that 6 languages are missing from list of 67 TinyAya languages
+
+## Evaluation
+
+Measure generation quality of Tiny Aya before and after steering. Input must have columns: `language`, `prompt`, `generation`, `reference`. Supports `.parquet`, `.json`, and `.jsonl` formats.
+
+### Available metrics
+
+| Metric    | What it measures                       | Output columns                          | Requirements            |
+| --------- | -------------------------------------- | --------------------------------------- | ----------------------- |
+| `labse`   | Semantic similarity (LaBSE embeddings) | `similarity_score`                      | `sentence-transformers` |
+| `lang_id` | Language correctness (fastText)        | `detected_language`, `language_correct` | `fasttext-wheel`        |
+| `script`  | Unicode script conformity              | `script_conformity`                     | `regex`                 |
+| `chrf`    | Character n-gram F-score               | `chrf_score`                            | `sacrebleu`             |
+| `judge`   | LLM quality judge (1-5 scale)          | `judge_score`, `judge_explanation`      | `COHERE_API_KEY`        |
+
+### Usage
+
+```bash
+# Default metrics (labse, lang_id, script, chrf)
+uv run eval --input results.parquet
+
+# Pick specific metrics
+uv run eval --input results.parquet --metrics labse,script,chrf
+
+# Include LLM judge (requires COHERE_API_KEY in .env)
+uv run eval --input results.parquet --metrics labse,lang_id,script,judge
+
+# Custom output path and judge model
+uv run eval --input results.parquet --output scored.parquet --judge-model command-a-03-2025
+
+# JSONL input (output format matches input by default)
+uv run eval --input generations.jsonl --metrics script,chrf
+```

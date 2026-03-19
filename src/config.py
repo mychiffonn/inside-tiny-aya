@@ -1,6 +1,7 @@
 """Language mappings, paths, and constants for Tiny Aya data preparation."""
 
 from pathlib import Path
+from typing import NamedTuple
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
@@ -9,155 +10,99 @@ CULTURAX_DIR = DATA_DIR / "culturax"
 
 FLORES_DATASET_ID = "openlanguagedata/flores_plus"
 CULTURAX_DATASET_ID = "uonlp/CulturaX"
-
 FLORES_SPLIT = "devtest"
 CULTURAX_TARGET_TOKENS_PER_LANG = 1_000_000
 
-TINY_AYA_GLOBAL_MODEL = "CohereLabs/tiny-aya-global"
-TINY_AYA_WATER_MODEL = "CohereLabs/tiny-aya-water"
-TINY_AYA_EARTH_MODEL = "CohereLabs/tiny-aya-earth"
-TINY_AYA_FIRE_MODEL = "CohereLabs/tiny-aya-fire"
+COHERE_BASE_URL = "https://api.cohere.com/compatibility/v1"
 
-TINY_AYA_LANGUAGES: list[str] = [
-    "en",
-    "nl",
-    "fr",
-    "it",
-    "pt",
-    "ro",
-    "es",
-    "cs",
-    "pl",
-    "uk",
-    "ru",
-    "el",
-    "de",
-    "da",
-    "sv",
-    "no",
-    "ca",
-    "gl",
-    "cy",
-    "ga",
-    "eu",
-    "hr",
-    "lv",
-    "lt",
-    "sk",
-    "sl",
-    "et",
-    "fi",
-    "hu",
-    "sr",
-    "bg",
-    "ar",
-    "fa",
-    "ur",
-    "tr",
-    "mt",
-    "he",
-    "hi",
-    "mr",
-    "bn",
-    "gu",
-    "pa",
-    "ta",
-    "te",
-    "ne",
-    "tl",
-    "ms",
-    "id",
-    "vi",
-    "jv",
-    "km",
-    "th",
-    "lo",
-    "zh",
-    "my",
-    "ja",
-    "ko",
-    "am",
-    "ha",
-    "ig",
-    "mg",
-    "sn",
-    "sw",
-    "wo",
-    "xh",
-    "yo",
-    "zu",
-]
-ISO1_TO_FLORES_CONFIG: dict[str, str] = {
-    "en": "eng_Latn",
-    "nl": "nld_Latn",
-    "fr": "fra_Latn",
-    "it": "ita_Latn",
-    "pt": "por_Latn",
-    "ro": "ron_Latn",
-    "es": "spa_Latn",
-    "cs": "ces_Latn",
-    "pl": "pol_Latn",
-    "uk": "ukr_Cyrl",
-    "ru": "rus_Cyrl",
-    "el": "ell_Grek",
-    "de": "deu_Latn",
-    "da": "dan_Latn",
-    "sv": "swe_Latn",
-    "no": "nob_Latn",
-    "ca": "cat_Latn",
-    "gl": "glg_Latn",
-    "cy": "cym_Latn",
-    "ga": "gle_Latn",
-    "eu": "eus_Latn",
-    "hr": "hrv_Latn",
-    "lv": "lvs_Latn",
-    "lt": "lit_Latn",
-    "sk": "slk_Latn",
-    "sl": "slv_Latn",
-    "et": "ekk_Latn",
-    "fi": "fin_Latn",
-    "hu": "hun_Latn",
-    "sr": "srp_Cyrl",
-    "bg": "bul_Cyrl",
-    "ar": "arb_Arab",
-    "fa": "pes_Arab",
-    "ur": "urd_Arab",
-    "tr": "tur_Latn",
-    "mt": "mlt_Latn",
-    "he": "heb_Hebr",
-    "hi": "hin_Deva",
-    "mr": "mar_Deva",
-    "bn": "ben_Beng",
-    "gu": "guj_Gujr",
-    "pa": "pan_Guru",
-    "ta": "tam_Taml",
-    "te": "tel_Telu",
-    "ne": "npi_Deva",
-    "tl": "fil_Latn",
-    "ms": "zsm_Latn",
-    "id": "ind_Latn",
-    "vi": "vie_Latn",
-    "jv": "jav_Latn",
-    "km": "khm_Khmr",
-    "th": "tha_Thai",
-    "lo": "lao_Laoo",
-    "zh": "cmn_Hans",
-    "my": "mya_Mymr",
-    "ja": "jpn_Jpan",
-    "ko": "kor_Hang",
-    "am": "amh_Ethi",
-    "ha": "hau_Latn",
-    "ig": "ibo_Latn",
-    "mg": "plt_Latn",
-    "sn": "sna_Latn",
-    "sw": "swh_Latn",
-    "wo": "wol_Latn",
-    "xh": "xho_Latn",
-    "yo": "yor_Latn",
-    "zu": "zul_Latn",
-}
 
-CJK_NO_SPACE_LANGUAGES: set[str] = {"zh", "ja", "km", "lo", "th", "my"}
+class LangEntry(NamedTuple):
+    iso1: str
+    flores: str
+    fasttext: str | None  # only when fastText label differs from flores
+    no_space: bool
+
+
+# fmt: off
+LANGUAGES: tuple[LangEntry, ...] = (
+    LangEntry("en", "eng_Latn", None,        False),
+    LangEntry("nl", "nld_Latn", None,        False),
+    LangEntry("fr", "fra_Latn", None,        False),
+    LangEntry("it", "ita_Latn", None,        False),
+    LangEntry("pt", "por_Latn", None,        False),
+    LangEntry("ro", "ron_Latn", None,        False),
+    LangEntry("es", "spa_Latn", None,        False),
+    LangEntry("cs", "ces_Latn", None,        False),
+    LangEntry("pl", "pol_Latn", None,        False),
+    LangEntry("uk", "ukr_Cyrl", None,        False),
+    LangEntry("ru", "rus_Cyrl", None,        False),
+    LangEntry("el", "ell_Grek", None,        False),
+    LangEntry("de", "deu_Latn", None,        False),
+    LangEntry("da", "dan_Latn", None,        False),
+    LangEntry("sv", "swe_Latn", None,        False),
+    LangEntry("no", "nob_Latn", None,        False),
+    LangEntry("ca", "cat_Latn", None,        False),
+    LangEntry("gl", "glg_Latn", None,        False),
+    LangEntry("cy", "cym_Latn", None,        False),
+    LangEntry("ga", "gle_Latn", None,        False),
+    LangEntry("eu", "eus_Latn", None,        False),
+    LangEntry("hr", "hrv_Latn", None,        False),
+    LangEntry("lv", "lvs_Latn", None,        False),
+    LangEntry("lt", "lit_Latn", None,        False),
+    LangEntry("sk", "slk_Latn", None,        False),
+    LangEntry("sl", "slv_Latn", None,        False),
+    LangEntry("et", "ekk_Latn", "est_Latn",  False),
+    LangEntry("fi", "fin_Latn", None,        False),
+    LangEntry("hu", "hun_Latn", None,        False),
+    LangEntry("sr", "srp_Cyrl", None,        False),
+    LangEntry("bg", "bul_Cyrl", None,        False),
+    LangEntry("ar", "arb_Arab", None,        False),
+    LangEntry("fa", "pes_Arab", None,        False),
+    LangEntry("ur", "urd_Arab", None,        False),
+    LangEntry("tr", "tur_Latn", None,        False),
+    LangEntry("mt", "mlt_Latn", None,        False),
+    LangEntry("he", "heb_Hebr", None,        False),
+    LangEntry("hi", "hin_Deva", None,        False),
+    LangEntry("mr", "mar_Deva", None,        False),
+    LangEntry("bn", "ben_Beng", None,        False),
+    LangEntry("gu", "guj_Gujr", None,        False),
+    LangEntry("pa", "pan_Guru", None,        False),
+    LangEntry("ta", "tam_Taml", None,        False),
+    LangEntry("te", "tel_Telu", None,        False),
+    LangEntry("ne", "npi_Deva", None,        False),
+    LangEntry("tl", "fil_Latn", "tgl_Latn",  False),
+    LangEntry("ms", "zsm_Latn", None,        False),
+    LangEntry("id", "ind_Latn", None,        False),
+    LangEntry("vi", "vie_Latn", None,        False),
+    LangEntry("jv", "jav_Latn", None,        False),
+    LangEntry("km", "khm_Khmr", None,        True),
+    LangEntry("th", "tha_Thai", None,        True),
+    LangEntry("lo", "lao_Laoo", None,        True),
+    LangEntry("zh", "cmn_Hans", "zho_Hans",  True),
+    LangEntry("my", "mya_Mymr", None,        True),
+    LangEntry("ja", "jpn_Jpan", None,        True),
+    LangEntry("ko", "kor_Hang", None,        False),
+    LangEntry("am", "amh_Ethi", None,        False),
+    LangEntry("ha", "hau_Latn", None,        False),
+    LangEntry("ig", "ibo_Latn", None,        False),
+    LangEntry("mg", "plt_Latn", None,        False),
+    LangEntry("sn", "sna_Latn", None,        False),
+    LangEntry("sw", "swh_Latn", None,        False),
+    LangEntry("wo", "wol_Latn", None,        False),
+    LangEntry("xh", "xho_Latn", None,        False),
+    LangEntry("yo", "yor_Latn", None,        False),
+    LangEntry("zu", "zul_Latn", None,        False),
+)
+# fmt: on
+
+TINY_AYA_LANGUAGES: list[str] = [e.iso1 for e in LANGUAGES]
+ISO1_TO_FLORES_CONFIG: dict[str, str] = {e.iso1: e.flores for e in LANGUAGES}
+FLORES_CONFIG_TO_ISO1: dict[str, str] = {e.flores: e.iso1 for e in LANGUAGES}
+
+_FT_OVERRIDES: dict[str, str] = {e.fasttext: e.iso1 for e in LANGUAGES if e.fasttext}
+FASTTEXT_LABEL_TO_ISO1: dict[str, str] = {**FLORES_CONFIG_TO_ISO1, **_FT_OVERRIDES}
+
+CJK_NO_SPACE_LANGUAGES: set[str] = {e.iso1 for e in LANGUAGES if e.no_space}
 
 CULTURAX_MISSING_LANGUAGES: set[str] = {"ha", "ig", "sn", "wo", "xh", "zu"}
 CULTURAX_LOW_RESOURCE_LANGUAGES: set[str] = {"jv", "yo"}
