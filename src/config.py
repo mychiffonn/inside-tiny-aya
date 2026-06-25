@@ -1,10 +1,14 @@
 """Language mappings, paths, and constants for Tiny Aya data preparation."""
 
+import os
 from pathlib import Path
 from typing import NamedTuple
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = PROJECT_ROOT / "data"
+# DATA_DIR is env-overridable so the Modal pipeline can point data at the
+# persistent `tiny-aya-cache` volume (TINY_AYA_DATA_DIR=/cache/data). Falls back
+# to the repo-relative default for local runs.
+DATA_DIR = Path(os.environ.get("TINY_AYA_DATA_DIR", str(PROJECT_ROOT / "data")))
 FLORES_DIR = DATA_DIR / "flores"
 CULTURAX_DIR = DATA_DIR / "culturax"
 
