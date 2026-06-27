@@ -639,9 +639,10 @@ def run_dynamics(
              "uniq_per_tok": g["uniq_per_tok"], "text_rep_4gram": g["text_rep_4gram"],
              "text_distinct_token_ratio": g["text_distinct_token_ratio"]} for g in ok
         ],
-        "note": ("All model-generated, no human-vs-generated confound. If self-sim correlates negatively with "
-                 "quality AND positively with objective text repetition, the SAE feature *dynamics* expose "
-                 "degenerate generation that mean engagement misses."),
+        "note": ("All model-generated, no human-vs-generated confound. Result: feature-code self-similarity and "
+                 "entropy track objective 4-gram repetition (Spearman ~-0.24 and ~-0.35; entropy Pearson ~-0.41) but "
+                 "NOT the judge's quality score — so the code dynamics register the repetitive failure mode, not "
+                 "overall quality. Mean engagement (see thai_vignette) misses both."),
     }
     ft.OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = ft.OUT_DIR / "thai_dynamics.json"
@@ -681,15 +682,16 @@ def _plot_dynamics(result: dict, variant: str) -> None:
     axR.set_xlabel("feature-code self-similarity (consecutive tokens)")
     axR.set_ylabel("text repetition (4-gram repeat rate)")
     axR.set_title(f"Feature self-similarity vs text repetition\nSpearman r={cr['spearman']} (n={cr['n']})")
-    fig.suptitle(f"F5. Tiny Aya {variant}: SAE feature *dynamics* do not track Thai quality either (layer {ft.LAYER})")
+    fig.suptitle(f"F5. Tiny Aya {variant}: feature-code *dynamics* track repetition, not judged quality (layer {ft.LAYER})")
     fig.tight_layout()
     save_fig(
         fig, ft.OUT_DIR / "thai_dynamics.png",
         caption=(f"F5. Tiny Aya {variant}, layer {ft.LAYER}. Each point is one Thai generation. LEFT: feature-code "
-                 f"self-similarity vs quality (Spearman r={cq['spearman']}). RIGHT: the same self-similarity vs an "
-                 f"objective text 4-gram repetition rate (Spearman r={cr['spearman']}). Both relationships are weak, "
-                 "so feature-code dynamics do not expose Thai degeneration either — consistent with the "
-                 "identity-not-quality finding. All text is model-generated."),
+                 f"self-similarity vs judged quality (Spearman r={cq['spearman']} — no clear relationship). RIGHT: the "
+                 f"same self-similarity vs an objective text 4-gram repetition rate (Spearman r={cr['spearman']}); code "
+                 f"entropy vs repetition is stronger (Pearson {result['correlations']['entropy_vs_text_rep4gram']['pearson']}). "
+                 "So the code dynamics DO register the repetitive failure mode — just not the judge's overall quality. "
+                 "All text is model-generated."),
     )
     plt.close(fig)
 
